@@ -1,6 +1,11 @@
 version: 7
 platforms:
 - name: linux-64
+  virtual-packages:
+  - __unix=0
+  - __linux=4.18
+  - __glibc=2.28
+  - __archspec=0=x86_64
 environments:
   cuda:
     channels:
@@ -168,7 +173,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2025c-hc9c84f9_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wayland-protocols-1.47-hd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.47.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/yt-dlp-2026.3.17-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/yt-dlp-2026.10.26-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/yt-dlp-ejs-0.8.0-pyhcf101f3_0.conda
       - pypi: https://files.pythonhosted.org/packages/02/28/167b291356c2cc315a2d62a95b0ceace72b5b0bf547de30b89313110f032/av-17.0.1-cp311-abi3-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
@@ -358,7 +363,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2025c-hc9c84f9_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wayland-protocols-1.47-hd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/wheel-0.47.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/yt-dlp-2026.3.17-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/yt-dlp-2026.10.26-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/yt-dlp-ejs-0.8.0-pyhcf101f3_0.conda
       - pypi: https://files.pythonhosted.org/packages/02/28/167b291356c2cc315a2d62a95b0ceace72b5b0bf547de30b89313110f032/av-17.0.1-cp311-abi3-manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl
@@ -2511,11 +2516,11 @@ packages:
   - pkg:pypi/wheel?source=hash-mapping
   size: 33491
   timestamp: 1776878563806
-- conda: https://conda.anaconda.org/conda-forge/noarch/yt-dlp-2026.3.17-pyhcf101f3_0.conda
-  sha256: 99edb5578993bf5eb112e7e7d9fc17770b615cdcc1c0f729a65dd2355e4985a8
-  md5: 739e3f581a8558a5289929c93a51cad6
+- conda: https://conda.anaconda.org/conda-forge/noarch/yt-dlp-2026.10.26-pyh5ded981_0.conda
+  sha256: 2a99fcd466e0e7df6b0e2431cc0b10c3e682eb09673ea0bf0bfc6e4f0ce6f33c
+  md5: f99ea38ed7fe255d381d226cf47a891c
   depends:
-  - python >=3.10
+  - python >=3.11
   - yt-dlp-ejs ==0.8.0
   - python
   constrains:
@@ -2533,8 +2538,9 @@ packages:
   license: Unlicense
   purls:
   - pkg:pypi/yt-dlp?source=hash-mapping
-  size: 2201696
-  timestamp: 1773850423101
+  run_exports: {}
+  size: 2128513
+  timestamp: 1793072949963
 - conda: https://conda.anaconda.org/conda-forge/noarch/yt-dlp-ejs-0.8.0-pyhcf101f3_0.conda
   sha256: 00b939c4c82c1ceb33db8dd4e2138c60f81c2321d5dcba9d31dcdd04ba975fad
   md5: 33a55762ed2269c973c0f1531e5e9b0d

@@ -150,7 +150,9 @@ def audio2sub(audio_filename, output_ext, model, language, force=False, verbose=
     """
     if WhisperModel is None:
         raise ImportError(
-            "faster-whisper is required for transcription. Install it with `poetry install -E gpu`."
+            "faster-whisper is required for transcription. "
+            "Run video2sub inside the pixi environment: `pixi shell -e cuda` (GPU) "
+            "or `pixi shell` (CPU), then use the `video2sub` command."
         )
 
     audio_filepath = os.path.join(os.getcwd(), audio_filename)
