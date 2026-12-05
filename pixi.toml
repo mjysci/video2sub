@@ -8,7 +8,7 @@ version = "0.2.0"
 [dependencies]
 python = "3.12.*"
 pip = "*"
-yt-dlp = ">=2026.3.17,<2027"
+deno = ">=2.9,<3"
 ffmpeg-python = ">=0.2.0,<0.3"
 pyyaml = ">=6.0.3,<7"
 
@@ -23,6 +23,7 @@ video2sub = "python video2sub/video2sub.py"
 
 [pypi-dependencies]
 faster-whisper = ">=1.2.1, <2"
+yt-dlp = { version = ">=2026.11.23,<2027", extras = ["default"] }
 
 [environments]
 default = []
