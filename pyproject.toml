@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "video2sub"
+version = "0.2.1"
+description = "Transcribes video/audio/url to subtitles."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "MA Junyi", email = "mjy@z.mjyai.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "faster-whisper>=1.2.1,<2",
+    "yt-dlp[default,deno]>=2026.11.23,<2027",
+    "PyYAML>=6",
+]
+
+[project.urls]
+Homepage = "https://github.com/mjysci/video2sub"
+
+[project.scripts]
+video2sub = "video2sub.video2sub:video2sub"
+
+[tool.hatch.build.targets.wheel]
+packages = ["video2sub"]

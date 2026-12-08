@@ -4,24 +4,33 @@ video2sub is a command-line tool that transcribes video/audio/url to subtitles. 
 
 ## Requirements
 
-Python 3.12+  
-ffmpeg
+Python 3.12+ and ffmpeg are required. **Pixi installs both for you**; for the pipx install you need ffmpeg on your `PATH`.
 
 ## Installation
 
-Install [Pixi](https://pixi.prefix.dev/latest/installation/).
+### Install with Pixi (recommended)
 
-Activate video2sub env with cpu only:
+Install [Pixi](https://pixi.prefix.dev/latest/installation/), then from the project root activate the environment with cpu only:
 
 ```sh
 pixi shell
 ```
 
-Or with gpu support:
+Or with gpu support (CUDA libraries are included, no system CUDA/cuDNN needed):
 
 ```sh
 pixi shell -e cuda
 ```
+
+Then run `video2sub` from inside the environment as shown in [Usage](#usage).
+
+### Install with pipx (cpu only)
+
+```sh
+pipx install video2sub
+```
+
+Note: GPU transcription via pipx requires a system CUDA/cuDNN setup, which Pixi handles automatically — prefer the Pixi install for GPU support.
 
 (Optional) Copy `config.vide2sub.example.yml` to `~/.config/` (win `%UserProfile%\.config`) then rename it to `config.video2sub.yml`. Edit it to your prefer default value.
 

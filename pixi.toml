@@ -3,12 +3,13 @@ authors = ["MA Junyi <mjy@z.mjyai.com>"]
 name = "video2sub"
 channels = ["conda-forge"]
 platforms = ["linux-64"]
-version = "0.2.0"
+version = "0.2.1"
 
 [dependencies]
 python = "3.12.*"
 pip = "*"
 deno = ">=2.9,<3"
+ffmpeg = "*"
 ffmpeg-python = ">=0.2.0,<0.3"
 pyyaml = ">=6.0.3,<7"
 
@@ -24,7 +25,18 @@ video2sub = "python video2sub/video2sub.py"
 [pypi-dependencies]
 faster-whisper = ">=1.2.1, <2"
 yt-dlp = { version = ">=2026.11.23,<2027", extras = ["default"] }
+# editable install so the `video2sub` entry point is available in pixi shells
+video2sub = { path = ".", editable = true }
+
+[feature.publish.pypi-dependencies]
+build = "*"
+twine = "*"
+
+[feature.publish.tasks]
+build = "python -m build"
+publish = "twine upload dist/*"
 
 [environments]
 default = []
 cuda = ["cuda"]
+publish = ["publish"]
